@@ -1,0 +1,39 @@
+# nvfetcher config: pins Meta's C++ stack to the exact commits OpenR depends on.
+#
+# Each `src.manual` is a fixed commit (it never auto-updates) copied from
+# OpenR's source of truth:
+#   build/deps/github_hashes/facebook/{folly,fbthrift,fb303,wangle,mvfst}-rev.txt
+#   build/deps/github_hashes/facebookincubator/fizz-rev.txt
+# (the SHA on each "Subproject commit <sha>" line).
+#
+# nvfetcher prefetches each commit and records its sha256 in
+# nix/_sources/generated.nix, so source hashes never need to be computed by
+# hand. nix/fb-overlay.nix consumes `<lib>.src` from that generated file.
+#
+# To update after OpenR bumps a dependency, copy the new commit(s) here and
+# regenerate (from the repo root):
+#   nix run nixpkgs#nvfetcher -- -c nix/nvfetcher.toml -o nix/_sources
+
+[folly]
+src.manual = "f27ba1719135398dffae9a65c5a5a7c20aa39aeb"
+fetch.github = "facebook/folly"
+
+[fbthrift]
+src.manual = "49e102f6af2a18a76090ef4385eadf499cd8e73a"
+fetch.github = "facebook/fbthrift"
+
+[fb303]
+src.manual = "83f4175cc2fd45b36b87f4e73f794ee7e1a7612b"
+fetch.github = "facebook/fb303"
+
+[wangle]
+src.manual = "2d0ae45400a9480bc3405570479fdf501163549d"
+fetch.github = "facebook/wangle"
+
+[mvfst]
+src.manual = "87d9a4056ad1d4222dba55d7bef6ab86f8629d5e"
+fetch.github = "facebook/mvfst"
+
+[fizz]
+src.manual = "746435123bcfccd817f4214757d21184a2c72878"
+fetch.github = "facebookincubator/fizz"

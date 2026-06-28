@@ -5,8 +5,10 @@ binary) and, crucially, *why* each non-obvious build and dependency decision was
 made. They correspond to the `facebook/openr` checkout at commit `c2968c9`
 (2026-06-24).
 
-The build lives in three files: [flake.nix](../flake.nix),
-[nix/openr.nix](openr.nix) and [nix/fb-overlay.nix](fb-overlay.nix).
+The build lives in [flake.nix](../flake.nix), [nix/openr.nix](openr.nix) and
+[nix/fb-overlay.nix](fb-overlay.nix); the pinned dependency sources are managed
+by nvfetcher via [nix/nvfetcher.toml](nvfetcher.toml) (prefetched into
+`nix/_sources/`).
 
 ```bash
 nix build .#openr -L          # build the openr package
@@ -108,8 +110,18 @@ fix. (An earlier thrift-IDL skew — the `AllowUnsafeNonSealedKeyType` annotatio
 
 ### Pinned revisions
 
-Source of truth: `build/deps/github_hashes/facebook/*-rev.txt` and
-`build/deps/github_hashes/facebookincubator/fizz-rev.txt`.
+The commits are OpenR's own pins, recorded in
+`build/deps/github_hashes/facebook/*-rev.txt` and
+`build/deps/github_hashes/facebookincubator/fizz-rev.txt`. They are mirrored into
+[nvfetcher.toml](nvfetcher.toml), and
+[nvfetcher](https://github.com/berberman/nvfetcher) prefetches each commit into
+`nix/_sources/generated.nix` (rev + sha256), so source hashes are never computed
+or pasted by hand. After OpenR bumps a dependency, update the commit(s) and
+regenerate from the repo root:
+
+```bash
+nix run nixpkgs#nvfetcher -- -c nix/nvfetcher.toml -o nix/_sources
+```
 
 | package  | GitHub repo            | rev                                        |
 | -------- | ---------------------- | ------------------------------------------ |
@@ -134,9 +146,11 @@ swap `src`/`version`. The inter-dependency wiring is:
 - fb303: ← folly, fbthrift, fizz, wangle
 
 All six set `doCheck = false` — they are consumed purely as libraries, and this
-avoids the heavy/flaky upstream test suites. Hashes are SRI hashes obtained with
-`nurl`. When adjusting a pin, verify each derivation's real `.override` argument
-names with `nix edit nixpkgs#<pkg>`.
+avoids the heavy/flaky upstream test suites. Each `src` is taken from the
+nvfetcher-generated `nix/_sources/generated.nix` (see *Pinned revisions* above);
+the overlay only sets `version` and the recipe tweaks. When adjusting a pin,
+verify each derivation's real `.override` argument names with
+`nix edit nixpkgs#<pkg>`.
 
 ## 5. Patch/recipe drift resolved in the overlay
 

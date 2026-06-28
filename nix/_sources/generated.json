@@ -1,0 +1,128 @@
+{
+    "fb303": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fb303",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "facebook",
+            "repo": "fb303",
+            "rev": "83f4175cc2fd45b36b87f4e73f794ee7e1a7612b",
+            "sha256": "sha256-K8eNUaiwtCVUMMmxwLI8tkvfLM/J2seQdxBh8ifx9j4=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "83f4175cc2fd45b36b87f4e73f794ee7e1a7612b"
+    },
+    "fbthrift": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fbthrift",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "facebook",
+            "repo": "fbthrift",
+            "rev": "49e102f6af2a18a76090ef4385eadf499cd8e73a",
+            "sha256": "sha256-3I91a6FXtdZGNmx8hofB96Rzw5D0/600yGdL3N8ZgzM=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "49e102f6af2a18a76090ef4385eadf499cd8e73a"
+    },
+    "fizz": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fizz",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "facebookincubator",
+            "repo": "fizz",
+            "rev": "746435123bcfccd817f4214757d21184a2c72878",
+            "sha256": "sha256-7UfubtBvRQIOV7en+LqalZJ5sBEqcfRMAFdBA3kC83U=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "746435123bcfccd817f4214757d21184a2c72878"
+    },
+    "folly": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "folly",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "facebook",
+            "repo": "folly",
+            "rev": "f27ba1719135398dffae9a65c5a5a7c20aa39aeb",
+            "sha256": "sha256-Apnao0ii5laqKXjjuiySbEXXCXzmkOfxwt081uCmRyc=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "f27ba1719135398dffae9a65c5a5a7c20aa39aeb"
+    },
+    "mvfst": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "mvfst",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "facebook",
+            "repo": "mvfst",
+            "rev": "87d9a4056ad1d4222dba55d7bef6ab86f8629d5e",
+            "sha256": "sha256-2y+8d8OgVZJakY6vsTImEZB+kjfM6WCMMXzCKaPaToc=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "87d9a4056ad1d4222dba55d7bef6ab86f8629d5e"
+    },
+    "wangle": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "wangle",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "facebook",
+            "repo": "wangle",
+            "rev": "2d0ae45400a9480bc3405570479fdf501163549d",
+            "sha256": "sha256-HVtsXIotR5Zsus4gzDG6nkonYOw6D9JWQnNhT/GqCEg=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "2d0ae45400a9480bc3405570479fdf501163549d"
+    }
+}
