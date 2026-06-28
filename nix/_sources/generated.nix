@@ -8,68 +8,68 @@
 {
   fb303 = {
     pname = "fb303";
-    version = "83f4175cc2fd45b36b87f4e73f794ee7e1a7612b";
+    version = "e2dc0574cbe4d01e42e9a01e6af6856a9d2699a9";
     src = fetchFromGitHub {
       owner = "facebook";
       repo = "fb303";
-      rev = "83f4175cc2fd45b36b87f4e73f794ee7e1a7612b";
+      rev = "e2dc0574cbe4d01e42e9a01e6af6856a9d2699a9";
       fetchSubmodules = false;
-      sha256 = "sha256-K8eNUaiwtCVUMMmxwLI8tkvfLM/J2seQdxBh8ifx9j4=";
+      sha256 = "sha256-vztAHeAcUa5zTbQFNQZpn/YBhM1dmBSyoC9XmU1MSOI=";
     };
   };
   fbthrift = {
     pname = "fbthrift";
-    version = "49e102f6af2a18a76090ef4385eadf499cd8e73a";
+    version = "5883c0d6fb335d4bda64b3924c6a2f6dcc42ddef";
     src = fetchFromGitHub {
       owner = "facebook";
       repo = "fbthrift";
-      rev = "49e102f6af2a18a76090ef4385eadf499cd8e73a";
+      rev = "5883c0d6fb335d4bda64b3924c6a2f6dcc42ddef";
       fetchSubmodules = false;
-      sha256 = "sha256-3I91a6FXtdZGNmx8hofB96Rzw5D0/600yGdL3N8ZgzM=";
+      sha256 = "sha256-AWKDy7c/ljtdlzqkotu0OJ0VRifYx+YDlesEBQZgEYA=";
     };
   };
   fizz = {
     pname = "fizz";
-    version = "746435123bcfccd817f4214757d21184a2c72878";
+    version = "2da689c44fece238be50840b563a148226f7eff5";
     src = fetchFromGitHub {
       owner = "facebookincubator";
       repo = "fizz";
-      rev = "746435123bcfccd817f4214757d21184a2c72878";
+      rev = "2da689c44fece238be50840b563a148226f7eff5";
       fetchSubmodules = false;
-      sha256 = "sha256-7UfubtBvRQIOV7en+LqalZJ5sBEqcfRMAFdBA3kC83U=";
+      sha256 = "sha256-hEFVa9XwT732AxKz4daOIJHY56NoufZ/SI5XxPe+oGY=";
     };
   };
   folly = {
     pname = "folly";
-    version = "f27ba1719135398dffae9a65c5a5a7c20aa39aeb";
+    version = "423fd7f8d97fd7bf52fc4c986dfd20320c4de8f9";
     src = fetchFromGitHub {
       owner = "facebook";
       repo = "folly";
-      rev = "f27ba1719135398dffae9a65c5a5a7c20aa39aeb";
+      rev = "423fd7f8d97fd7bf52fc4c986dfd20320c4de8f9";
       fetchSubmodules = false;
-      sha256 = "sha256-Apnao0ii5laqKXjjuiySbEXXCXzmkOfxwt081uCmRyc=";
+      sha256 = "sha256-SyGKHT5HboM2cYvWy+7qTtl7K4G0oC7OxNcBxE5Bc6w=";
     };
   };
   mvfst = {
     pname = "mvfst";
-    version = "87d9a4056ad1d4222dba55d7bef6ab86f8629d5e";
+    version = "124a076acb956e3bf72ef33fb465d0696785cef4";
     src = fetchFromGitHub {
       owner = "facebook";
       repo = "mvfst";
-      rev = "87d9a4056ad1d4222dba55d7bef6ab86f8629d5e";
+      rev = "124a076acb956e3bf72ef33fb465d0696785cef4";
       fetchSubmodules = false;
-      sha256 = "sha256-2y+8d8OgVZJakY6vsTImEZB+kjfM6WCMMXzCKaPaToc=";
+      sha256 = "sha256-r5hEYDl8lYtzRf+fkS8BfIASo11uskZl2a0VG75AhmM=";
     };
   };
   wangle = {
     pname = "wangle";
-    version = "2d0ae45400a9480bc3405570479fdf501163549d";
+    version = "2f47e633721b97276209a4c1155c3a06a6deeddb";
     src = fetchFromGitHub {
       owner = "facebook";
       repo = "wangle";
-      rev = "2d0ae45400a9480bc3405570479fdf501163549d";
+      rev = "2f47e633721b97276209a4c1155c3a06a6deeddb";
       fetchSubmodules = false;
-      sha256 = "sha256-HVtsXIotR5Zsus4gzDG6nkonYOw6D9JWQnNhT/GqCEg=";
+      sha256 = "sha256-bNH2ohRsMzGQ3E1G0dQe7VbTah1axhntrRXdk1zBRqU=";
     };
   };
 }

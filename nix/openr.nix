@@ -43,7 +43,15 @@
 
   # Provided by the flake (filtered source tree + version string).
   src,
-  version ? "0-unstable-2026-06-24",
+  version ? "0-unstable-2026-06-27",
+
+  # Build metadata recorded in the binary's BuildInfo (printed by `openr` at
+  # startup). `builtBy` defaults to the Nix interpreter + target architecture;
+  # the flake supplies `buildRevision`/`buildTimeEpoch` from its own git
+  # revision, since the build sandbox has no .git of its own.
+  builtBy ? "Nix ${builtins.nixVersion} (${stdenv.hostPlatform.system})",
+  buildRevision ? "unknown",
+  buildTimeEpoch ? null,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -73,7 +81,31 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "#include <re2/re2.h>" \
                      "#include <gflags/gflags.h>
 #include <re2/re2.h>"
+
+    # FBGenCMakeBuildInfo.cmake records "Build Revision" via `git rev-parse` in
+    # the source tree, but the flake builds from a filtered checkout with no
+    # .git, so it falls back to "unknown". Take the revision from the
+    # $OPENR_BUILD_REVISION environment variable (exported in preConfigure).
+    substituteInPlace FBGenCMakeBuildInfo.cmake \
+      --replace-fail 'set(build_rev "unknown")' \
+                     'set(build_rev "$ENV{OPENR_BUILD_REVISION}")'
   '';
+
+  # Record build metadata in the binary's BuildInfo (printed by `openr` at
+  # startup). FBGenCMakeBuildInfo.cmake reads these from the build environment:
+  #   $USER                 -> "Built by"       (Nix interpreter + architecture)
+  #   $SOURCE_DATE_EPOCH    -> "Built on"        (CMake string(TIMESTAMP) honors
+  #                                               it; otherwise it is the 1980
+  #                                               reproducible-build default)
+  #   $OPENR_BUILD_REVISION -> "Build Revision"
+  preConfigure =
+    ''
+      export USER=${lib.escapeShellArg builtBy}
+      export OPENR_BUILD_REVISION=${lib.escapeShellArg buildRevision}
+    ''
+    + lib.optionalString (buildTimeEpoch != null) ''
+      export SOURCE_DATE_EPOCH=${toString buildTimeEpoch}
+    '';
 
   # `thrift1` (shipped by fbthrift) runs during the build to generate C++ from
   # the .thrift IDL files, so fbthrift is needed at build time as well.

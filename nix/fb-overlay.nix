@@ -30,12 +30,20 @@ let
     suffixes:
     builtins.filter (p: lib.any (s: lib.hasSuffix s (baseNameOf (toString p))) suffixes);
 
-  # Descriptive version for all pins; the date matches the OpenR checkout.
-  v = "0-unstable-2026-06-24-openr-pin";
+  # Version each pin by its own pinned commit (recorded by nvfetcher in
+  # nix/_sources/generated.nix as `<lib>.version`), so the version tracks the
+  # pin automatically — regenerating nvfetcher updates it, with no manual date
+  # to bump.
+  pinVersion =
+    name:
+    let
+      rev = sources.${name}.version;
+    in
+    "0-unstable-g${lib.substring 0 12 rev}-openr-pin";
 in
 {
   folly = prev.folly.overrideAttrs (o: {
-    version = v;
+    version = pinVersion "folly";
     src = sources.folly.src;
     doCheck = false;
     # The Jun-2026 folly already handles glog 0.7 (its bundled
@@ -50,7 +58,7 @@ in
 
   fizz =
     (prev.fizz.override { inherit (final) folly; }).overrideAttrs (o: {
-      version = v;
+      version = pinVersion "fizz";
       src = sources.fizz.src;
       doCheck = false;
       # glog-0.7.patch is obsolete: the bundled FindGlog.cmake defines
@@ -60,7 +68,7 @@ in
 
   mvfst =
     (prev.mvfst.override { inherit (final) folly fizz; }).overrideAttrs (o: {
-      version = v;
+      version = pinVersion "mvfst";
       src = sources.mvfst.src;
       doCheck = false;
       patches = [ ];
@@ -83,7 +91,7 @@ in
 
   wangle =
     (prev.wangle.override { inherit (final) folly fizz; }).overrideAttrs (o: {
-      version = v;
+      version = pinVersion "wangle";
       src = sources.wangle.src;
       doCheck = false;
       patches = [ ];
@@ -91,7 +99,7 @@ in
 
   fbthrift =
     (prev.fbthrift.override { inherit (final) folly fizz wangle mvfst; }).overrideAttrs (o: {
-      version = v;
+      version = pinVersion "fbthrift";
       src = sources.fbthrift.src;
       doCheck = false;
       # Drop glog-0.7.patch (obsolete, see above) and the Darwin-only
@@ -106,7 +114,7 @@ in
 
   fb303 =
     (prev.fb303.override { inherit (final) folly fbthrift fizz wangle; }).overrideAttrs (o: {
-      version = v;
+      version = pinVersion "fb303";
       src = sources.fb303.src;
       doCheck = false;
       patches = [ ];

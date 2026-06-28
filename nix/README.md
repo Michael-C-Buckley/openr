@@ -2,8 +2,8 @@
 
 These notes document how the Nix flake builds OpenR's main package (the `openr`
 binary) and, crucially, *why* each non-obvious build and dependency decision was
-made. They correspond to the `facebook/openr` checkout at commit `c2968c9`
-(2026-06-24).
+made. They correspond to the `facebook/openr` checkout at commit `57b8f31`
+(2026-06-27).
 
 The build lives in [flake.nix](../flake.nix), [nix/openr.nix](openr.nix) and
 [nix/fb-overlay.nix](fb-overlay.nix); the pinned dependency sources are managed
@@ -12,7 +12,7 @@ by nvfetcher via [nix/nvfetcher.toml](nvfetcher.toml) (prefetched into
 
 ```bash
 nix build .#openr -L          # build the openr package
-nix run  .#openr -- --help    # run it
+nix run  .#openr -- --help    # Execute the binary and pass --help flag
 ```
 
 OpenR is **Linux-only**: it pulls in netlink headers (`<linux/rtnetlink.h>`) and
@@ -110,27 +110,16 @@ fix. (An earlier thrift-IDL skew — the `AllowUnsafeNonSealedKeyType` annotatio
 
 ### Pinned revisions
 
-The commits are OpenR's own pins, recorded in
+The build dependencies are matched against the non-nix build inputs.
+A script has been provided at `nix/update-pins.sh` to mirror and pin them.
+
+Original revisions are recorded in
 `build/deps/github_hashes/facebook/*-rev.txt` and
 `build/deps/github_hashes/facebookincubator/fizz-rev.txt`. They are mirrored into
 [nvfetcher.toml](nvfetcher.toml), and
 [nvfetcher](https://github.com/berberman/nvfetcher) prefetches each commit into
 `nix/_sources/generated.nix` (rev + sha256), so source hashes are never computed
-or pasted by hand. After OpenR bumps a dependency, update the commit(s) and
-regenerate from the repo root:
-
-```bash
-nix run nixpkgs#nvfetcher -- -c nix/nvfetcher.toml -o nix/_sources
-```
-
-| package  | GitHub repo            | rev                                        |
-| -------- | ---------------------- | ------------------------------------------ |
-| folly    | facebook/folly         | `f27ba1719135398dffae9a65c5a5a7c20aa39aeb` |
-| fbthrift | facebook/fbthrift      | `49e102f6af2a18a76090ef4385eadf499cd8e73a` |
-| fb303    | facebook/fb303         | `83f4175cc2fd45b36b87f4e73f794ee7e1a7612b` |
-| wangle   | facebook/wangle        | `2d0ae45400a9480bc3405570479fdf501163549d` |
-| mvfst    | facebook/mvfst         | `87d9a4056ad1d4222dba55d7bef6ab86f8629d5e` |
-| fizz     | facebookincubator/fizz | `746435123bcfccd817f4214757d21184a2c72878` |
+or pasted by hand, only human interaction needed is the above mentioned script.
 
 ### How the overlay works
 
